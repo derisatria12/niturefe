@@ -1,0 +1,70 @@
+syntax = "proto3";
+
+package review;
+
+option go_package = "github.com/derisatria12/go-grpc-furniture-be/pb/review";
+
+import "common/base_response.proto";
+import "common/pagination.proto";
+
+service ReviewService {
+  rpc CreateReview(CreateReviewRequest) returns (CreateReviewResponse);
+  rpc ListReviewsByProduct(ListReviewsByProductRequest) returns (ListReviewsByProductResponse);
+  rpc GetReviewStats(GetReviewStatsRequest) returns (GetReviewStatsResponse);
+  rpc DeleteReview(DeleteReviewRequest) returns (DeleteReviewResponse);
+}
+
+message CreateReviewRequest {
+  string product_id = 1;
+  int32 rating = 2; // 1-5 stars
+  string comment = 3;
+}
+
+message CreateReviewResponse {
+  common.BaseResponse base = 1;
+  string id = 2;
+}
+
+message ListReviewsByProductRequest {
+  string product_id = 1;
+  common.PaginationRequest pagination = 2;
+}
+
+message ReviewItem {
+  string id = 1;
+  string product_id = 2;
+  string user_id = 3;
+  string user_name = 4;
+  int32 rating = 5;
+  string comment = 6;
+  string created_at = 7;
+}
+
+message ListReviewsByProductResponse {
+  common.BaseResponse base = 1;
+  repeated ReviewItem reviews = 2;
+  common.PaginationResponse metadata = 3;
+}
+
+message GetReviewStatsRequest {
+  string product_id = 1;
+}
+
+message GetReviewStatsResponse {
+  common.BaseResponse base = 1;
+  double average_rating = 2;
+  int32 total_reviews = 3;
+  int32 five_star = 4;
+  int32 four_star = 5;
+  int32 three_star = 6;
+  int32 two_star = 7;
+  int32 one_star = 8;
+}
+
+message DeleteReviewRequest {
+  string review_id = 1;
+}
+
+message DeleteReviewResponse {
+  common.BaseResponse base = 1;
+}

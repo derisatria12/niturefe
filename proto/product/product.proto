@@ -1,0 +1,129 @@
+syntax = "proto3";
+
+import "common/base_response.proto";
+import "common/pagination.proto";
+import "buf/validate/validate.proto";
+
+option go_package = "github.com/derisatria12/go-grpc-furniture-be/pb/product";
+
+package product;
+
+service ProductService {
+    rpc CreateProduct(CreateProductRequest) returns (CreateProductResponse);
+    rpc DetailProduct(DetailProductRequest) returns (DetailProductResponse);
+    rpc EditProduct(EditProductRequest) returns (EditProductResponse);
+    rpc DeleteProduct(DeleteProductRequest) returns (DeleteProductResponse);
+    rpc ListProduct(ListProductRequest) returns (ListProductResponse);
+    rpc ListProductAdmin(ListProductAdminRequest) returns (ListProductAdminResponse);
+    rpc HighlightProducts(HighlightProductsRequest) returns (HighlightProductsResponse);
+}
+
+message CreateProductRequest {
+    string name = 1 [(buf.validate.field).string = {min_len:1, max_len:255}];
+    string description = 2[(buf.validate.field).string = {min_len:1, max_len:255}];
+    double price = 3[(buf.validate.field).double.gte = 0];
+    int32 weight = 4[(buf.validate.field).int32.gte = 0]; // Berat dalam gram
+    int32 stock = 5[(buf.validate.field).int32.gte = 0]; // Jumlah stok
+    string image_file_name = 6[(buf.validate.field).string = {min_len:1, max_len:255}];;
+}
+
+message CreateProductResponse {
+    common.BaseResponse base = 1;
+    string id = 2;
+}
+
+message DetailProductRequest {
+    string id = 1[(buf.validate.field).string = {min_len:1, max_len:255}];
+}
+
+message DetailProductResponse {
+    common.BaseResponse base = 1;
+    string id = 2;
+    string name = 3;
+    string description = 4;
+    double price = 5;
+    int32 weight = 6; // Berat dalam gram
+    int32 stock = 7; // Jumlah stok
+    string image_url = 8;
+}
+
+message EditProductRequest {
+    string id = 1[(buf.validate.field).string = {min_len:1, max_len:255}];
+    string name = 2 [(buf.validate.field).string = {min_len:1, max_len:255}];
+    string description = 3[(buf.validate.field).string = {min_len:1, max_len:255}];
+    double price = 4[(buf.validate.field).double.gte = 0];
+    int32 weight = 5[(buf.validate.field).int32.gte = 0]; // Berat dalam gram
+    int32 stock = 6[(buf.validate.field).int32.gte = 0]; // Jumlah stok
+    string image_file_name = 7[(buf.validate.field).string = {min_len:1, max_len:255}];;
+}
+
+message EditProductResponse {
+    common.BaseResponse base = 1;
+    string id = 2;
+}
+
+message DeleteProductRequest {
+    string id = 1[(buf.validate.field).string = {min_len:1, max_len:255}];
+}
+
+message DeleteProductResponse {
+    common.BaseResponse base = 1;
+}
+
+message ListProductRequest {
+    common.PaginationRequest pagination = 1;
+}
+
+message ListProductResponseItem {
+    string id = 1;
+    string name = 2;
+    string description = 3;
+    double price = 4;
+    int32 weight = 5; // Berat dalam gram
+    int32 stock = 6; // Jumlah stok
+    string image_url = 7;
+}
+
+message ListProductResponse {
+    common.BaseResponse base = 1;
+    common.PaginationResponse pagination = 2;
+    repeated ListProductResponseItem data = 3;
+}
+
+message ListProductAdminRequest {
+    common.PaginationRequest pagination = 1;
+}
+
+message ListProductAdminResponseItem {
+    string id = 1;
+    string name = 2;
+    string description = 3;
+    double price = 4;
+    int32 weight = 5; // Berat dalam gram
+    int32 stock = 6; // Jumlah stok
+    string image_url = 7;
+}
+
+message ListProductAdminResponse {
+    common.BaseResponse base = 1;
+    common.PaginationResponse pagination = 2;
+    repeated ListProductAdminResponseItem data = 3; 
+}
+
+message HighlightProductsRequest {}
+
+message HighlightProductsResponseItem {
+    string id = 1;
+    string name = 2;
+    string description = 3;
+    double price = 4;
+    int32 weight = 5; // Berat dalam gram
+    int32 stock = 6; // Jumlah stok
+    string image_url = 7;
+}
+
+message HighlightProductsResponse {
+    common.BaseResponse base = 1;
+    repeated HighlightProductsResponseItem data = 2; 
+}
+

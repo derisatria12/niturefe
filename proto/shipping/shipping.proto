@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+import "common/base_response.proto";
+import "buf/validate/validate.proto";
+
+option go_package = "github.com/derisatria12/go-grpc-furniture-be/pb/shipping";
+
+package shipping;
+
+service ShippingService {
+    rpc GetShippingCost(GetShippingCostRequest) returns (GetShippingCostResponse);
+}
+
+message GetShippingCostRequest {
+    string origin = 1; // City ID asal - OPTIONAL (auto Jepara jika kosong)
+    string destination = 2[(buf.validate.field).string = {min_len:1, max_len:10}]; // City ID tujuan - REQUIRED
+    int32 weight = 3[(buf.validate.field).int32.gte = 1]; // Total berat dalam gram - REQUIRED
+    repeated string couriers = 4; // List courier: jne, tiki, pos, jnt, sicepat (optional)
+}
+
+message ShippingCostOption {
+    string courier_code = 1; // jne, tiki, pos
+    string courier_name = 2; // Jalur Nugraha Ekakurir (JNE)
+    string service = 3; // REG, YES, OKE
+    string description = 4; // Layanan Reguler
+    double cost = 5; // Ongkir dalam rupiah
+    string etd = 6; // Estimasi: 1-2 hari
+}
+
+message GetShippingCostResponse {
+    common.BaseResponse base = 1;
+    string origin = 2;
+    string destination = 3;
+    int32 weight = 4;
+    repeated ShippingCostOption options = 5;
+}

@@ -1,0 +1,1 @@
+export { SalesReportDetailModal } from './SalesReportDetailModal';

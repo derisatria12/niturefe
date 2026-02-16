@@ -42,24 +42,41 @@ function ProductHighlightSection(props: ProductHighlightSectionProps) {
     }, []);
 
     const addToCartHandler = async (productId: string) => {
-            if (!isLoggedIn) {
-                navigate('/login');
-                return;
-            }
-    
-            if (addToCartApi.isLoading) {
-                return;
-            }
-    
-            await addToCartApi.callApi(getCartClient().addProductToCart({
-                productId,
-            }));
-    
-            Swal.fire({
-                icon: 'success',
-                title: 'Berhasil ditambahkan ke keranjang',
+        // Check if user is logged in
+        if (!isLoggedIn) {
+            const result = await Swal.fire({
+                title: "Login Diperlukan",
+                html: "Silakan login atau daftar terlebih dahulu untuk menambahkan produk ke keranjang",
+                icon: "info",
+                showCancelButton: true,
+                confirmButtonText: "Login",
+                cancelButtonText: "Daftar",
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#28a745",
+                showCloseButton: true
             });
+
+            if (result.isConfirmed) {
+                navigate('/login');
+            } else if (result.dismiss === Swal.DismissReason.cancel) {
+                navigate('/register');
+            }
+            return;
         }
+
+        if (addToCartApi.isLoading) {
+            return;
+        }
+
+        await addToCartApi.callApi(getCartClient().addProductToCart({
+            productId,
+        }));
+
+        Swal.fire({
+            icon: 'success',
+            title: 'Berhasil ditambahkan ke keranjang',
+        });
+    }
 
     return (
         <div className={`product-section ${props.beforeFooter ? 'before-footer-section' : ''}`}>

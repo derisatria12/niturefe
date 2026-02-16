@@ -52,8 +52,25 @@ function ProductListSection() {
     }, [currentPage]);
 
     const addToCartHandler = async (productId: string) => {
+        // Check if user is logged in
         if (!isLoggedIn) {
-            navigate('/login');
+            const result = await Swal.fire({
+                title: "Login Diperlukan",
+                html: "Silakan login atau daftar terlebih dahulu untuk menambahkan produk ke keranjang",
+                icon: "info",
+                showCancelButton: true,
+                confirmButtonText: "Login",
+                cancelButtonText: "Daftar",
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#28a745",
+                showCloseButton: true
+            });
+
+            if (result.isConfirmed) {
+                navigate('/login');
+            } else if (result.dismiss === Swal.DismissReason.cancel) {
+                navigate('/register');
+            }
             return;
         }
 

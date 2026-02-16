@@ -18,7 +18,7 @@ let shippingClient: IShippingServiceClient | null = null;
 const getWebTransport = () => {
     if (webTransport === null){
         webTransport = new GrpcWebFetchTransport({
-            baseUrl: "http://localhost:8080",
+            baseUrl: import.meta.env.VITE_GRPC_WEB_URL || "http://localhost:8080",
             interceptors: [authInterceptor],
         })
     }

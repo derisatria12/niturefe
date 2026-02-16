@@ -32,7 +32,7 @@ ChartJS.register(
 function AdminDashboardSection() {
     const [months] = useState(6);
     const { data: dashboardData, loading: dashboardLoading } = useGetDashboard(months);
-    const { data: reportData, loading: reportLoading } = useGetSalesReport(months);
+    const { data: reportData, loading: reportLoading } = useGetSalesReport('monthly', 12);
     const { data: topProductsData, loading: topProductsLoading } = useGetTopProducts(5);
     const { data: segmentationData, loading: segmentationLoading } = useGetCustomerSegmentation();
 

@@ -51,7 +51,7 @@ function AdminEditProduct() {
                 const formData = new FormData();
                 formData.append("image", values.image[0]);
         
-                const uploadResponse = await axios.post<uploadImageResponse>("http://localhost:3000/product/upload", formData);
+                const uploadResponse = await axios.post<uploadImageResponse>(`${import.meta.env.VITE_REST_API_URL || 'http://localhost:3000'}/product/upload`, formData);
 
                 if (uploadResponse.status !== 200){
                     Swal.fire({

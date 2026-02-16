@@ -8,7 +8,7 @@ import {
   GetReviewStatsRequest,
   GetReviewStatsResponse,
 } from '../pb/review/review';
-
+//"http://localhost:8080", untuk build lokal 
 const BASE_URL = import.meta.env.VITE_GRPC_WEB_URL || 'http://localhost:8080';
 
 const transport = new GrpcWebFetchTransport({

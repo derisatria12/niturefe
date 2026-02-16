@@ -220,7 +220,7 @@ function AdminSalesReportSection() {
                     <div className="card">
                         <div className="card-body">
                             <h6 className="card-subtitle mb-2 text-muted">Total Pendapatan</h6>
-                            <h3 className="card-title">{dashboardLoading ? 'Loading...' : formatCurrency(dashboardData?.totalRevenue || 0)}</h3>
+                            <h3 className="card-title" style={{ whiteSpace: 'nowrap', fontSize: '1.25rem' }}>{dashboardLoading ? 'Loading...' : formatCurrency(dashboardData?.totalRevenue || 0)}</h3>
                             <p className="card-text text-success">
                                 <i className="fas fa-arrow-up"></i> 6 bulan terakhir
                             </p>
@@ -231,7 +231,7 @@ function AdminSalesReportSection() {
                     <div className="card">
                         <div className="card-body">
                             <h6 className="card-subtitle mb-2 text-muted">Total Order</h6>
-                            <h3 className="card-title">{dashboardLoading ? 'Loading...' : dashboardData?.totalOrders || 0}</h3>
+                            <h3 className="card-title" style={{ whiteSpace: 'nowrap', fontSize: '1.25rem' }}>{dashboardLoading ? 'Loading...' : dashboardData?.totalOrders || 0}</h3>
                             <p className="card-text text-success">
                                 <i className="fas fa-arrow-up"></i> Total pesanan
                             </p>
@@ -242,7 +242,7 @@ function AdminSalesReportSection() {
                     <div className="card">
                         <div className="card-body">
                             <h6 className="card-subtitle mb-2 text-muted">Rata-rata Order</h6>
-                            <h3 className="card-title">{dashboardLoading ? 'Loading...' : formatCurrency(dashboardData?.avgOrder || 0)}</h3>
+                            <h3 className="card-title" style={{ whiteSpace: 'nowrap', fontSize: '1.25rem' }}>{dashboardLoading ? 'Loading...' : formatCurrency(dashboardData?.avgOrder || 0)}</h3>
                             <p className="card-text text-success">
                                 <i className="fas fa-arrow-up"></i> Nilai rata-rata
                             </p>
@@ -253,7 +253,7 @@ function AdminSalesReportSection() {
                     <div className="card">
                         <div className="card-body">
                             <h6 className="card-subtitle mb-2 text-muted">Produk Terjual</h6>
-                            <h3 className="card-title">{dashboardLoading ? 'Loading...' : dashboardData?.productsSold || 0}</h3>
+                            <h3 className="card-title" style={{ whiteSpace: 'nowrap', fontSize: '1.25rem' }}>{dashboardLoading ? 'Loading...' : dashboardData?.productsSold || 0}</h3>
                             <p className="card-text text-success">
                                 <i className="fas fa-arrow-up"></i> Total produk
                             </p>
